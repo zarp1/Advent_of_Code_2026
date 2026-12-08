@@ -7,32 +7,23 @@ for i in range(len(map)):
 
 # Iter through the intire map
 for y in range(len(map)):
-    #dist = []
-    point = None
-    found = False
-    #counter = 0
-    #print("*"*y)
     for x in range(len(map[y])):
         # Find the first tree
-        if (found == False) & (map[y][x] == '#'):
+        if (map[y][x] == '#'):
             point = (y,x)
             found = True
             ## ADD ANOTHER FORR LOOP HERE TO CHECK THE NEXT TREES
-            continue
+            for i in range(x+1,len(map[y])):
+                 if (map[y][i] == '#'):
+                    d = (i - point[1])
+                    try:    
+                        if (map[point[0]+d][point[1]] == '#') and (map[point[0]][point[1]+d] == '#') and (map[point[0]+d][point[1]+d] == '#'):
+                                total_squares+=1
+                    except:
+                        print(f"Error {point} - {d}")
         
-        if (found) & (map[y][x] == '#'):
-            d = (x - point[1])
-            try:    
-                if (map[point[0]+d][point[1]] == '#') & (map[y][x+d] == '#') & (map[y+d][x+d] == '#'):
-                        total_squares+=1
-            except:
-                 print(f"Error {point} - {d}")
+        
 
 
-print(point)
-#print(dist)
 print(total_squares)
 
-
-def analise_map(map):
-    pass   
